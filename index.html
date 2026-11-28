@@ -439,7 +439,14 @@ body{overflow-x:hidden}
 // 1) Firebase config yahan paste karein (Firebase Console > Project settings > Web app).
 //    Jab tak null hai, data sirf isi browser (localStorage) mein save hota hai
 //    (yani dusre logon ko property nahi dikhegi aur seller ki property admin tak nahi pahunchegi).
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBZYLEx4LEUHsR_V7cpvo1e8O9wv2V-YMs",
+  authDomain: "nk-properties-2c037.firebaseapp.com",
+  projectId: "nk-properties-2c037",
+  storageBucket: "nk-properties-2c037.firebasestorage.app",
+  messagingSenderId: "940341074392",
+  appId: "1:940341074392:web:b2bfa9f03c2a1b4367faad"
+};
 // 2) Admin: code mein koi password nahi hai. Firebase Authentication mein user banayein
 //    (Email = <mobile number>@nkproperties.in) aur Firestore mein admins/<us user ki UID> document banayein.
 //    firestore.rules publish karna zaroori hai. Poore steps SETUP.md mein hain.
