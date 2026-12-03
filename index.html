@@ -210,4 +210,197 @@ body{overflow-x:hidden}
 .wa svg{animation:waShake 2.6s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.65)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 @keyframes waPulseCall{0%{box-shadow:0 0 0 2px #3ddc66 inset,0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 2px #3ddc66 inset,0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 2px #3ddc66 inset,0 0 0 0 rgba(37,211,102,0)}}
-@keyframes waShine
+@keyframes waShine{0%,55%{left:-70%}100%{left:130%}}
+@keyframes waShake{0%,55%,100%{transform:rotate(0) scale(1)}60%{transform:rotate(-14deg) scale(1.1)}66%{transform:rotate(12deg) scale(1.1)}72%{transform:rotate(-10deg)}78%{transform:rotate(8deg)}84%{transform:rotate(0)}}
+
+/* right-side dock */
+.dock{position:fixed;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dk{display:flex;align-items:center;flex-direction:row-reverse;height:38px;min-width:38px;border-radius:19px;padding:0 9px;gap:0;color:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.45);overflow:hidden;white-space:nowrap;transition:gap .2s,padding .2s,transform .2s,filter .2s}
+.dk svg{width:20px;height:20px;flex:none}
+.dk .lbl{max-width:0;opacity:0;overflow:hidden;transition:max-width .25s,opacity .2s}
+.dk:hover,.dk:focus-visible{gap:7px;padding:0 12px 0 11px;transform:translateX(-2px) scale(1.05);filter:brightness(1.1)}
+.dk:hover .lbl,.dk:focus-visible .lbl{max-width:220px;opacity:1}
+.dk.sell{background:linear-gradient(180deg,#1b64e8,#0d46b4)}
+.dk.agent{background:linear-gradient(180deg,#ffdc3a,#f1b800);color:#10275a}
+.dk.wa{background:linear-gradient(180deg,#25d366,#0f9a46)}
+.dk.wa{animation:waPulse 2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.wa,.wa::after,.wa svg{animation:none!important}}
+@media(max-width:480px){
+ header{padding:12px 10px 6px;gap:6px}
+ .logo{gap:5px}
+ .logo .mark{padding-top:13px}
+ .logo .mark svg{height:19px}
+ .logo .nk{font-size:32px;letter-spacing:-1px}
+ .logo .tx b{font-size:18px}
+ .logo .tx i{font-size:8px;white-space:nowrap}
+ .hr{gap:4px}
+ .reg{font-size:12.5px;padding:7px 10px;gap:4px}
+ .reg svg{width:15px;height:15px}
+ .burger{width:32px;height:32px;gap:5px}.burger span{height:3px}
+ .menu{top:60px}
+ .cat{height:92px}
+ .cat .lb{left:8px;right:8px;gap:6px}
+ .cat .lb .ic{width:28px;height:28px}.cat .lb .go{width:26px;height:26px;font-size:14px}
+ .trust div{font-size:12.5px}.trust small{font-size:10.5px}.trust svg{width:30px;height:30px}
+ .va{padding:7px 11px;font-size:14px}
+}
+@media(max-width:699px){.hero .art{width:62%}.hero h1,.hero p.hsub{max-width:62%}.pill{display:none}}
+@media(max-width:380px){.logo .tx i{display:none}.logo .nk{font-size:28px}.reg svg{display:none}}
+@media(min-width:700px){
+ .app{max-width:900px}
+ .cats{grid-template-columns:repeat(4,1fr)}
+ .cat{height:150px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero{min-height:340px;padding:30px 24px}
+ .hero h1{font-size:50px;max-width:52%}
+ .hero p.hsub{font-size:22px;max-width:52%}
+ .sc{margin:6px 24px 0;padding:14px 16px 14px}
+ .sec-h,.cats,.areas,.sub2{padding-left:24px;padding-right:24px}
+ .mapbox,.cta{margin-left:24px;margin-right:24px}
+ .trust{margin:20px 24px 0}
+ .page{padding:6px 24px 24px}
+}
+@media(min-width:1000px){.app{max-width:1100px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<header>
+  <a class="logo" href="#home">
+    <span class="mark">
+      <svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M3 22 50 3l47 19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><rect x="44" y="9" width="5" height="5"/><rect x="51" y="9" width="5" height="5"/><rect x="44" y="16" width="5" height="5"/><rect x="51" y="16" width="5" height="5"/></g></svg>
+      <span class="nk">NK</span>
+    </span>
+    <span class="tx"><b>PROPERTIES</b><i>Dream • Buy • Sell • Rent • Invest</i></span>
+  </a>
+  <div class="hr">
+    <span class="pill"><svg width="22" height="24" viewBox="0 0 24 26"><path d="M12 1 2 5v8c0 6 4.5 10 10 12 5.5-2 10-6 10-12V5z" fill="#22c55e"/><path d="m7 13 3.5 3.5L17 10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Property Portal</span>
+    <button class="reg" id="regBtn"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="12" cy="9" r="6" fill="#10275a"/><path d="M1 28c0-8 5-11 11-11s11 3 11 11z" fill="#10275a"/><path d="M24 4v8M20 8h8" stroke="#10275a" stroke-width="3" stroke-linecap="round"/></svg><span data-i="reg_btn">Register / Login</span></button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="menu hide" id="menu">
+    <a href="#home" data-i="m_home">🏠 Home</a>
+    <a href="#list" data-i="m_all">🔎 Sabhi Properties</a>
+    <a href="#sell" data-i="m_sell">📝 Apni Property Daalein</a>
+    <a href="#agent" data-i="m_agent">🧑‍💼 Agent Panel</a>
+    <a href="#home" id="mloc" data-i="m_loc">📍 Hamari Location (Map)</a>
+    <a href="#admin">🔐 Admin Panel</a>
+    <a id="mwa" target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+</header>
+<div class="langbar" role="group" aria-label="Language"><span>🌐</span><button data-l="hing">Hinglish</button><button data-l="hi">हिंदी</button><button data-l="en">English</button></div>
+
+<!-- HOME -->
+<main id="v-home">
+  <section class="sc">
+    <h2><svg width="46" height="40" viewBox="0 0 46 40"><path d="M3 20 23 3l20 17" fill="none" stroke="#1457d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18v18h28V18L23 7z" fill="#1457d6"/><rect x="19" y="24" width="8" height="12" fill="#fff"/></svg><span data-i="s_title">आप क्या ढूंढ रहे हैं?</span></h2>
+    <div class="tabs" id="ptabs">
+      <button class="on" data-p="buy"><svg width="26" height="24" viewBox="0 0 26 24"><path d="M2 12 13 2l11 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M5 11v11h16V11" fill="currentColor"/><rect x="11" y="15" width="4" height="7" fill="#1457d6"/></svg><span data-i="tab_buy">Buy</span></button>
+      <button data-p="rent"><svg width="28" height="24" viewBox="0 0 28 24"><path d="M2 12l6-5 5 2 5-3 8 6-7 8-3-2-3 2z" fill="#1c2f5e"/></svg><span data-i="tab_rent">Rent</span></button>
+      <button data-p="sell"><svg width="26" height="24" viewBox="0 0 26 24"><rect x="2" y="12" width="5" height="10" fill="#1c2f5e"/><rect x="10" y="7" width="5" height="15" fill="#1c2f5e"/><rect x="18" y="2" width="5" height="20" fill="#1c2f5e"/></svg><span data-i="tab_sell">Sell</span></button>
+    </div>
+    <div class="sel">
+      <svg width="26" height="30" viewBox="0 0 26 30"><path d="M13 1C7 1 3 5.5 3 11c0 7.5 10 18 10 18s10-10.5 10-18C23 5.5 19 1 13 1z" fill="#444"/><circle cx="13" cy="11" r="4" fill="#fff"/></svg>
+      <select id="loc"></select>
+      <svg width="20" height="12" viewBox="0 0 20 12"><path d="m2 2 8 8 8-8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <button class="btn-search" id="btnSearch"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><path d="m18 18 8 8" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span data-i="btn_search">Search Properties</span></button>
+  </section>
+
+  <section class="hero">
+    <div class="art" id="heroArt"></div>
+    <h1><span data-i="h_t1">Find Your</span><em data-i="h_t2">Dream Property</em></h1>
+    <p class="hsub" data-i="h_sub">Buy • Sell • Rent • Invest</p>
+    <div class="swoosh"></div>
+  </section>
+
+
+
+  <div class="sec-h"><h3 data-i="cat_h">Popular Property Categories</h3><button class="va" id="viewAll" data-i="view_all">View All →</button></div>
+  <div class="cats" id="cats"></div>
+
+  <div class="trust">
+    <div data-go="list"><svg viewBox="0 0 40 40"><path d="M20 3 6 8v11c0 9 6 15 14 18 8-3 14-9 14-18V8z" fill="#3b82f6"/><path d="m12 20 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span data-h="tr1">Verified<br>Properties</span></div>
+    <div data-go="list"><svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="6" fill="#1457d6"/><circle cx="8" cy="15" r="4.5" fill="#1457d6"/><circle cx="32" cy="15" r="4.5" fill="#1457d6"/><path d="M8 34c0-8 5-12 12-12s12 4 12 12z" fill="#1457d6"/></svg><span data-h="tr2">Trusted<br>Agents</span></div>
+    <div id="aiBtn"><svg viewBox="0 0 40 40"><path d="M7 24v-5a13 13 0 0 1 26 0v5" fill="none" stroke="#1457d6" stroke-width="4"/><rect x="3" y="21" width="8" height="12" rx="4" fill="#1457d6"/><rect x="29" y="21" width="8" height="12" rx="4" fill="#1457d6"/><path d="M33 33c0 4-4 5-9 5" fill="none" stroke="#1457d6" stroke-width="3"/></svg><span data-h="tr3">AI Assistant<small>(Hindi / English)</small></span></div>
+    <div id="waTrust" class="wa"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#22c55e"/><path d="M12 29l1.8-6A9 9 0 1 1 18 28z" fill="#fff"/><path d="M16.5 15c.5 3 3.5 6 6.5 6.5l1.5-1.8-2.5-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2.5z" fill="#22c55e"/></svg><span data-h="tr4">Chat on<br>WhatsApp</span></div>
+  </div>
+
+  <div class="sec-h"><h3 data-i="ar_h">Hamare Kshetra</h3></div>
+  <p class="sub2" data-i="ar_sub">Apna kshetra chunein, phir wahan ki properties dekhein.</p>
+  <div class="areas" id="areaChips"></div>
+
+
+
+  <div class="cta">
+    <h3 data-i="cta_h">Plot ya Makaan Chahiye?</h3>
+    <p data-i="cta_p">Price, size aur location ki details ke liye abhi WhatsApp par message karein.</p>
+    <a class="pbtn g wa" id="ctaWa" target="_blank" rel="noopener" data-i="cta_wa">Chat on WhatsApp</a>
+    <a class="pbtn y" href="#sell" data-i="cta_sell">Apni Property Bechein →</a>
+  </div>
+</main>
+
+<!-- LIST -->
+<main id="v-list" class="page hide">
+  <button class="back" data-i="bk_home" onclick="location.hash='#home'">← Home</button>
+  <h2 id="listTitle">Properties</h2>
+  <p class="sub" id="listSub"></p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- SELL -->
+<main id="v-sell" class="page hide">
+  <button class="back" data-i="bk_home" onclick="location.hash='#home'">← Home</button>
+  <div class="sellgrid">
+    <aside class="sinfo">
+      <h2 data-i="s_h">Seller Panel: Apni Zameen / Makaan Daalein</h2>
+      <p data-i="s_p1">Form bharein aur photo jodein - aapki property hamare Admin Panel mein pahunchegi. Hum check karke approve karenge, uske baad wo website par dikhegi.</p>
+      <ul>
+        <li data-i="s_l1">Bilkul free listing</li>
+        <li data-i="s_l2">Plot, makaan, dukaan, krishi bhoomi sab</li>
+        <li data-i="s_l3">Photo ke saath (max 3)</li>
+        <li data-i="s_l4">Hum khud aapko call / WhatsApp karenge</li>
+      </ul>
+      <p data-i="s_p2">Admin ke approve karte hi aapki property website par dikhne lagegi.</p>
+    </aside>
+    <form class="fm sform" id="sellForm">
+      <input type="hidden" id="s_purpose" value="buy">
+      <div class="r2"><div><label data-i="f_name">Aapka Naam</label><input id="s_name" required data-ph="p_name" placeholder="Naam likhein"></div>
+      <div><label data-i="f_mob">Mobile Number</label><input id="s_mob" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required data-ph="p_mob" placeholder="10 digit number"></div></div>
+      <div class="r2"><div><label data-i="f_type">Property Type</label><select id="s_type"></select></div>
+      <div><label data-i="f_area">Kshetra</label><select id="s_area"></select></div></div>
+      <div class="r2"><div><label data-i="f_vill">Gaon / Mohalla</label><input id="s_vill" data-ph="p_vill" placeholder="Jaise: Station Road"></div>
+      <div><label data-i="f_size">Size / Area</label><input id="s_size" data-ph="p_size" placeholder="1000 sq ft / 2 bigha"></div></div>
+      <div class="r2"><div><label data-i="f_pur">Bikri ya Kiraya</label><select id="s_pur"></select></div>
+      <div><label data-i="f_price">Aapki Expected Price</label><input id="s_price" data-ph="p_price" placeholder="Jaise: 8 lakh"></div></div>
+      <label data-i="f_desc">Anya Details</label><textarea id="s_desc" data-ph="p_desc" placeholder="Road facing, registry, paas mein kya hai..."></textarea>
+      <label data-i="f_photo">Property ki Photo</label>
+      <div class="photos wide" id="s_ph"></div>
+      <button class="pbtn g sbtn wa" type="submit"><svg width="20" height="20" viewBox="0 0 40 40"><path d="M20 3a17 17 0 0 0-14.5 25.5L3 37l8.8-2.3A17 17 0 1 0 20 3z" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M14 12c.8 6 6 11.5 12.5 13l2.2-2.8-4-1.8-1.8 1.4c-2-.9-3.8-2.7-4.7-4.7l1.4-1.8-1.8-4z" fill="#fff"/></svg><span data-i="btn_send">Property Bhejein</span></button>
+      <p class="note" data-i="s_note">Aapka mobile number sirf NK Properties ko dikhta hai, website par nahi.</p>
+    </form>
+  </div>
+</main>
+
+<!-- AGENT -->
+<main id="v-agent" class="page hide">
+  <button class="back" data-i="bk_home" onclick="location.hash='#home'">← Home</button>
+  <div id="g-login"></div>
+  <div id="g-main" class="hide"></div>
+</main>
+
+<!-- ADMIN -->
+<main id="v-admin" class="page hide">
+  <button class="back" onclick="location.hash='#home'">← Website</button>
+  <div id="a-login">
+    <h2>Admin Login</h2><p class="sub">Sirf NK Properties owner ke liye.</p>
+    <form class="fm" id="loginForm">
+      <label>Mobile Number</label><input id="a_phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required autocomplete="username" placeholder="10 digit number">
+      <label>Password</label><input id="a_pass" type="password" required autocomplete="current-password">
+      <button class="pbtn" type="submit">Login</button>
+    </form>
+  </div>
+  <div id="a-main" class="hide">
+   
