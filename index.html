@@ -883,20 +883,16 @@ const Agents={
   async list(){const s=await fdb.collection("agents").get();return s.docs.map(d=>({...d.data(),id:d.id}))},
   async put(a){const {id,...d}=a;await fdb.collection("agents").doc(id).set(d)},
   async del(id){await fdb.collection("agents").doc(id).delete()},
-  async register(name,mobile,pass,area,code){
+  async register(name,mobile,pass){
     const email=mobile+AG_DOMAIN;let cred,created=false;
     try{cred=await fauth.createUserWithEmailAndPassword(email,pass);created=true}
     catch(e){if(e.code!=="auth/email-already-in-use")throw e;cred=await fauth.signInWithEmailAndPassword(email,pass)}
-    const a={name,mobile,area,inviteCode:code,blocked:false,createdAt:Date.now()};
+    const a={name,mobile,area:"",blocked:false,createdAt:Date.now()};
     try{
-      // Dono ek saath; invitation galat / purana / use ho chuka ho to rules dono rok dete hain
-      const batch=fdb.batch();
-      batch.set(fdb.collection("agents").doc(cred.user.uid),a);
-      batch.update(fdb.collection("invites").doc(code),{usedBy:cred.user.uid});
-      await batch.commit();
+      await fdb.collection("agents").doc(cred.user.uid).set(a);
     }catch(e){
       if(created){try{await cred.user.delete()}catch(x){}}
-      await fauth.signOut();throw new Error("invite");
+      await fauth.signOut();throw new Error("already");
     }
     return {...a,id:cred.user.uid};
   },
@@ -923,12 +919,11 @@ function showAgent(){
 function renderAgentAuth(){
   if(Store.mode!=="firebase"){$("#g-login").innerHTML=`<h2>Agent Panel</h2><p class="sub">Agent Panel abhi band hai. Online database judne ke baad chalu hoga.</p>`;return}
   const reg=gMode==="reg";
-  $("#g-login").innerHTML=`<h2>Agent Panel</h2><p class="sub">Property agents ke liye alag panel - invitation se register karein ya login karein.</p>
-  <div class="gtabs"><button data-g="login" class="${reg?"":"on"}">Login</button><button data-g="reg" class="${reg?"on":""}">Invitation se Register</button></div>
+  $("#g-login").innerHTML=`<h2>Agent Panel</h2><p class="sub">Property agents ke liye alag panel - register karein ya login karein.</p>
+  <div class="gtabs"><button data-g="login" class="${reg?"":"on"}">Login</button><button data-g="reg" class="${reg?"on":""}">Register</button></div>
   <form class="fm" id="agForm">
-    ${reg?`<label>Invitation Code (Admin se milega)</label><input id="g_code" required pattern="[0-9a-f]{32}" autocomplete="off"><label>Aapka Naam</label><input id="g_name" required>`:""}
+    ${reg?`<label>Aapka Naam</label><input id="g_name" required>`:""}
     <label>Mobile Number</label><input id="g_mob" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required autocomplete="username" placeholder="10 digit number">
-    ${reg?`<label>Kaam ka Kshetra</label><select id="g_area">${S.areas.map(a=>`<option value="${esc(a)}">${esc(an(a))}</option>`).join("")}</select>`:""}
     <label>Password${reg?" (kam se kam 6 akshar)":""}</label><input id="g_pass" type="password" required ${reg?'minlength="6"':""} autocomplete="${reg?"new-password":"current-password"}">
     <button class="pbtn ${reg?"g":""}" type="submit">${reg?"Register Karein":"Login"}</button>
   </form>`;
@@ -938,13 +933,13 @@ function renderAgentAuth(){
     const mob=$("#g_mob").value.replace(/\D/g,"").slice(-10),pw=$("#g_pass").value;
     agBusy=true;
     try{
-      AG=reg?await Agents.register($("#g_name").value.trim(),mob,pw,$("#g_area").value,$("#g_code").value.trim()):await Agents.login(mob,pw);
+      AG=reg?await Agents.register($("#g_name").value.trim(),mob,pw):await Agents.login(mob,pw);
       isAdmin=false;
       try{PROPS=await Store.list()}catch(x){}
       showAgent();toast(reg?"Register ho gaye!":"Login ho gaya");
     }catch(err){
       const c=String(err.code||"")+" "+String(err.message||"");
-      toast(c.includes("invite")?"Invitation code galat, purana ya use ho chuka hai, ya is number ka nahi hai":c.includes("already")?"Ye number pehle se registered hai":c.includes("weak")?"Password kam se kam 6 akshar ka rakhein":c.includes("band")?"Aapka account band hai":"Number ya password galat hai");
+      toast(c.includes("already")?"Ye number pehle se registered hai":c.includes("weak")?"Password kam se kam 6 akshar ka rakhein":c.includes("band")?"Aapka account band hai":"Number ya password galat hai");
     }finally{agBusy=false}
   };
 }
@@ -968,14 +963,6 @@ function renderAgent(){
 async function renderAgentsAdmin(){
   const list=(await Agents.list()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   $("#a-list").innerHTML=list.length?list.map(a=>{const n=PROPS.filter(p=>p.agentId===a.id).length;return `<div class="ar"><div class="in"><h4>🧑‍💼 ${esc(a.name)}</h4><div class="mt">📞 ${esc(a.mobile)} • 📍 ${esc(a.area||"-")}</div><div class="mt">Properties: <b>${n}</b></div><span class="st ${a.blocked?"rejected":"approved"}">${a.blocked?"blocked":"active"}</span><div class="acts" data-id="${esc(a.id)}"><button data-a="blk">${a.blocked?"✅ Unblock":"⛔ Block"}</button><button data-a="wa">💬 WhatsApp</button><button data-a="del">🗑 Delete</button></div></div></div>`}).join(""):`<div class="empty">Abhi koi agent register nahi hua.</div>`;
-  $("#a-list").insertAdjacentHTML("afterbegin",`<form class="fm" id="invForm" style="margin-bottom:14px"><label>Naye Agent ka Mobile Number</label><input id="inv_mob" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required><button class="pbtn g" type="submit">✉ Invitation Banayein</button><div id="invOut"></div></form>`);
-  $("#invForm").onsubmit=async ev=>{ev.preventDefault();
-    const mob=$("#inv_mob").value;
-    try{const code=await createInvite(mob);
-      const msg=`NK Properties Agent invitation\nWebsite: ${location.origin}${location.pathname}#agent\nCode: ${code}\n7 din tak, sirf ek baar.`;
-      $("#invOut").innerHTML=`<p class="note" style="word-break:break-all">Code: <b>${code}</b></p><a class="pbtn g wa" style="display:block;text-align:center" target="_blank" rel="noopener" href="${esc(`https://wa.me/91${mob}?text=${encodeURIComponent(msg)}`)}">WhatsApp par bhejein</a>`;
-    }catch(err){toast("Invitation nahi bana: "+(err.code||err.message))}
-  };
   document.querySelectorAll("#a-list .acts button").forEach(b=>b.onclick=async()=>{
     const a=list.find(x=>x.id===b.parentElement.dataset.id);if(!a)return;
     if(b.dataset.a==="wa")return window.open(`https://wa.me/91${String(a.mobile).replace(/\D/g,"").slice(-10)}`,"_blank");
