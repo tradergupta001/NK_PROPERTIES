@@ -582,6 +582,19 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function timeAgo(value){
+  const time=Number(value);
+  if(!time)return "";
+  const seconds=Math.max(0,Math.floor((Date.now()-time)/1000));
+  if(seconds<60)return "Just now";
+  const minutes=Math.floor(seconds/60);
+  if(minutes<60)return minutes+" minute"+(minutes===1?"":"s")+" ago";
+  const hours=Math.floor(minutes/60);
+  if(hours<24)return hours+" hour"+(hours===1?"":"s")+" ago";
+  const days=Math.floor(hours/24);
+  if(days<7)return days+" day"+(days===1?"":"s")+" ago";
+  return new Date(time).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+}
 
 /* Database se aaya data bharose layak nahi: photo / type / status ko jaanchein */
 const PHOTO_RE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+={0,2}$/;
@@ -705,7 +718,7 @@ function renderCats(){
 }
 function cardHTML(p){
   const img=p.photos&&p.photos[0]?`<img src="${p.photos[0]}" alt="">`:typeImg(p.type,false);
-  return `<div class="pc" data-id="${esc(p.id)}"><div class="im">${img}<span class="tag ${p.purpose==="rent"?"rent":""}">${p.purpose==="rent"?t("c_rent"):t("c_buy")}</span></div><div class="bd"><h4>${esc(p.title||TYPES[p.type]?.n)}</h4><div class="pr">${esc(p.price||t("d_ask"))}</div><div class="mt">📍 ${esc(p.village?p.village+", ":"")}${esc(an(p.area))} &nbsp;•&nbsp; ${esc(p.size||"")}</div>${p.agentName?`<div class="mt agtag">🧑‍💼 Agent: ${esc(p.agentName)}</div>`:""}</div></div>`;
+  return `<div class="pc" data-id="${esc(p.id)}"><div class="im">${img}<span class="tag ${p.purpose==="rent"?"rent":""}">${p.purpose==="rent"?t("c_rent"):t("c_buy")}</span></div><div class="bd"><h4>${esc(p.title||TYPES[p.type]?.n)}</h4><div class="pr">${esc(p.price||t("d_ask"))}</div><div class="mt">📍 ${esc(p.village?p.village+", ":"")}${esc(an(p.area))} &nbsp;•&nbsp; ${esc(p.size||"")}</div><div class="mt">🕒 ${esc(timeAgo(p.createdAt))}</div>${p.agentName?`<div class="mt agtag">🧑‍💼 Agent: ${esc(p.agentName)}</div>`:""}</div></div>`;
 }
 function renderList(){
   const pub=PROPS.filter(p=>p.status==="approved");
