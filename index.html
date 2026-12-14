@@ -261,6 +261,22 @@ body{overflow-x:hidden}
  .page{padding:6px 24px 24px}
 }
 @media(min-width:1000px){.app{max-width:1100px}.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Owner dashboard - Phase 1 */
+.owner-dash{display:grid;gap:12px;margin:12px 0 16px}
+.owner-head{background:linear-gradient(135deg,#102e68,#071a3d);border:1px solid #3b82f6;border-radius:18px;padding:18px}
+.owner-head h3{font-size:22px;margin-bottom:5px}.owner-head p{color:#c8d8f5;font-size:13px}
+.owner-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.owner-kpi{padding:14px;border-radius:15px;border:1px solid #3476d8;background:linear-gradient(145deg,#123a79,#0a1d43);min-width:0}
+.owner-kpi b{display:block;font-size:27px;color:#fff;line-height:1.2}.owner-kpi span{font-size:12px;color:#c8d8f5}
+.owner-kpi small{display:block;color:#9ebeff;font-size:11px;margin-top:3px}
+.owner-block{background:#0c2856;border:1px solid #2c65b7;border-radius:16px;padding:14px}
+.owner-block h4{font-size:16px;margin-bottom:9px}.owner-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #244777;font-size:13px}.owner-line:last-child{border:0}
+.owner-status{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:#164b36;color:#9af2bd;white-space:nowrap}
+.owner-status.todo{background:#5a4214;color:#ffe39a}
+.owner-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.owner-actions button{padding:11px;border-radius:12px;background:#174b9b;color:white;font-weight:700;text-align:left}
+@media(min-width:700px){.owner-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.owner-dash{grid-template-columns:1.2fr 1fr}.owner-head{grid-column:1/-1}.owner-kpis{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -692,7 +708,7 @@ function seedData(){
 }
 
 /* ============ state ============ */
-let S={...DEF_SETTINGS}, PROPS=[], purpose="buy", fType="all", fArea="all", isAdmin=false, aTab="all", fPur="all";
+let S={...DEF_SETTINGS}, PROPS=[], purpose="buy", fType="all", fArea="all", isAdmin=false, aTab="overview", fPur="all";
 const waNum=()=>"91"+S.phone.replace(/\D/g,"").slice(-10);
 const waLink=t=>`https://wa.me/${waNum()}?text=${encodeURIComponent(t||"Namaste, mujhe NK Properties se property ki jaankari chahiye.")}`;
 
@@ -827,17 +843,58 @@ async function showAdmin(){
     renderAdmin();
   }
 }
+async function renderOwnerOverview(){
+  const total=PROPS.length,pending=PROPS.filter(p=>p.status==="pending").length;
+  const live=PROPS.filter(p=>p.status==="approved").length,rejected=PROPS.filter(p=>p.status==="rejected").length;
+  let agentCount="—";
+  if(Store.mode==="firebase"){try{agentCount=(await Agents.list()).length}catch(e){agentCount="Permission check"}}
+  $("#a-list").innerHTML=`<section class="owner-dash">
+    <div class="owner-head"><h3>🏢 NK Properties — Owner Control Center</h3><p>Property approvals, agent activity aur platform setup ka overview.</p></div>
+    <div class="owner-kpis">
+      <div class="owner-kpi"><b>${total}</b><span>Total Properties</span><small>Database mein available records</small></div>
+      <div class="owner-kpi"><b>${pending}</b><span>Pending Approval</span><small>Admin review ka intezar</small></div>
+      <div class="owner-kpi"><b>${live}</b><span>Live Properties</span><small>Website par approved</small></div>
+      <div class="owner-kpi"><b>${agentCount}</b><span>Registered Agents</span><small>Firebase agents collection</small></div>
+    </div>
+    <div class="owner-block"><h4>📋 Property Approval System</h4>
+      <div class="owner-line"><span>New seller / agent submissions</span><span class="owner-status">Pending queue: ${pending}</span></div>
+      <div class="owner-line"><span>Approved and visible listings</span><span class="owner-status">Live: ${live}</span></div>
+      <div class="owner-line"><span>Rejected listings</span><span class="owner-status todo">${rejected}</span></div>
+      <button class="pbtn" type="button" id="dashPending" style="margin-top:12px">Open Pending Approvals →</button>
+    </div>
+    <div class="owner-block"><h4>🧩 Platform Features & Setup Status</h4>
+      <div class="owner-line"><span>Seller submission + admin approval</span><span class="owner-status">Available</span></div>
+      <div class="owner-line"><span>Agent login and own-property view</span><span class="owner-status">Available</span></div>
+      <div class="owner-line"><span>Agent data separation</span><span class="owner-status">Rules required</span></div>
+      <div class="owner-line"><span>AI assistant</span><span class="owner-status todo">Rule-based only</span></div>
+      <div class="owner-line"><span>Google Maps / location links</span><span class="owner-status">Basic links available</span></div>
+      <div class="owner-line"><span>Leads, deals and commission tracking</span><span class="owner-status todo">Needs database setup</span></div>
+      <div class="owner-line"><span>Site visit booking / reminders</span><span class="owner-status todo">Needs workflow setup</span></div>
+      <div class="owner-line"><span>WhatsApp automation / AI integrations</span><span class="owner-status todo">Needs API connection</span></div>
+    </div>
+    <div class="owner-block"><h4>⚡ Quick Actions</h4><div class="owner-actions">
+      <button type="button" data-dash="pending">⏳ Review Properties</button>
+      <button type="button" data-dash="agents">👥 Manage Agents</button>
+      <button type="button" data-dash="all">🏠 All Properties</button>
+      <button type="button" data-dash="settings">⚙ Website Settings</button>
+    </div></div>
+  </section>`;
+  $("#dashPending").onclick=()=>{aTab="pending";renderAdmin()};
+  document.querySelectorAll("[data-dash]").forEach(b=>b.onclick=()=>{aTab=b.dataset.dash;renderAdmin()});
+}
+
 function renderAdmin(){
   const cnt=s=>PROPS.filter(p=>p.status===s).length;
   $("#a-warn").innerHTML=`<div class="awarn ok">✅ Online database juda hai. Seller ki property pehle yahan <b>Pending</b> mein aati hai; Approve karte hi website par dikhti hai.</div>`;
-  const tabs=[["all","All",0],["pending","Pending",cnt("pending")],["approved","Live",0],["rejected","Rejected",0],["agents","👥 Agents",0],["settings","⚙ Settings",0]];
+  const tabs=[["overview","📊 Overview",0],["all","All",0],["pending","Pending",cnt("pending")],["approved","Live",0],["rejected","Rejected",0],["agents","👥 Agents",0],["settings","⚙ Settings",0]];
   $("#atabs").innerHTML=tabs.map(([k,n,c])=>`<button data-k="${k}" class="${aTab===k?"on":""}">${n}${c?`<b>${c}</b>`:""}</button>`).join("")+`<button id="addNew" style="background:var(--green)">➕ Nayi Property</button><button id="logoutBtn" style="background:#d92d3a">Logout</button>`;
   document.querySelectorAll("#atabs button[data-k]").forEach(b=>b.onclick=()=>{aTab=b.dataset.k;renderAdmin()});
   $("#addNew").onclick=()=>propForm();
   $("#logoutBtn").onclick=async()=>{if(fauth)await fauth.signOut();isAdmin=false;adminOpened=false;try{PROPS=await Store.list()}catch(e){}showAdmin()};
-  const isSet=aTab==="settings";
-  $("#a-list").classList.toggle("hide",isSet);$("#a-settings").classList.toggle("hide",!isSet);
+  const isSet=aTab==="settings",isOverview=aTab==="overview";
+  $("#a-list").classList.toggle("hide",isSet||isOverview);$("#a-settings").classList.toggle("hide",!isSet);
   if(isSet)return renderSettings();
+  if(isOverview)return renderOwnerOverview();
   if(aTab==="agents")return renderAgentsAdmin();
   const rows=PROPS.filter(p=>aTab==="all"||p.status===aTab).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   $("#a-list").innerHTML=rows.length?rows.map(p=>`<div class="ar"><div class="th">${p.photos&&p.photos[0]?`<img src="${p.photos[0]}">`:typeImg(p.type,false)}</div><div class="in"><h4>${esc(p.title)}</h4><div class="mt">${TYPES[p.type]?.n} • ${p.purpose==="rent"?"Rent":"Buy"} • ${esc(p.area)} ${esc(p.village||"")}</div><div class="mt">${esc(p.size||"")} • <b>${esc(p.price||"")}</b></div><div class="mt">👤 ${esc(p.sellerName||"-")} ${esc(p.sellerMobile||"")}</div><span class="st ${p.status}">${p.status}</span>
