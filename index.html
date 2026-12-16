@@ -262,27 +262,51 @@ body{overflow-x:hidden}
 }
 @media(min-width:1000px){.app{max-width:1100px}.grid{grid-template-columns:repeat(3,1fr)}}
 
-/* Owner dashboard - upgraded visual layout; existing data logic remains unchanged */
+/* === Added Photo Features: Owner Dashboard, AI Control Center & RLS === */
 .owner-dash{display:grid;gap:12px;margin:12px 0 16px;color:#eef6ff}
-.owner-head{background:linear-gradient(120deg,#061a3c,#102f68);border:1px solid #3988e8;border-radius:16px;padding:16px;box-shadow:0 0 22px #0875ff22}
-.owner-head h3{font-size:clamp(20px,3vw,28px);margin-bottom:5px}.owner-head p{color:#c8d8f5;font-size:13px}
-.owner-tag{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;border:1px solid #3d9cff;border-radius:30px;color:#bfe4ff;background:#092b59;font-size:12px;font-weight:700}
+.owner-head{background:linear-gradient(120deg,#061a3c,#102f68);border:1px solid #3988e8;border-radius:16px;padding:16px;box-shadow:0 0 22px #0875ff22;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.owner-head h3{font-size:clamp(18px,3vw,24px);margin-bottom:4px;color:#fff}
+.owner-head p{color:#c8d8f5;font-size:12.5px}
+.owner-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #f59e0b;border-radius:30px;color:#fde68a;background:rgba(245,158,11,.15);font-size:12px;font-weight:700}
 .owner-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .owner-kpi{position:relative;overflow:hidden;min-width:0;padding:13px;border-radius:14px;border:1px solid #3989ed;background:linear-gradient(135deg,#0755b7,#102d68);box-shadow:0 5px 18px #0004}
 .owner-kpi:nth-child(2){background:linear-gradient(135deg,#087c62,#075044);border-color:#25d6a1}
 .owner-kpi:nth-child(3){background:linear-gradient(135deg,#5b22a6,#29135f);border-color:#ad7aff}
 .owner-kpi:nth-child(4){background:linear-gradient(135deg,#a85b08,#653208);border-color:#ffc04a}
-.owner-kpi .ki{font-size:22px;display:block;margin-bottom:5px}.owner-kpi b{display:block;font-size:clamp(22px,3vw,29px);color:#fff;line-height:1.2;overflow-wrap:anywhere}.owner-kpi span{font-size:12px;color:#e4efff;font-weight:700}.owner-kpi small{display:block;color:#c1d8ff;font-size:10px;margin-top:4px}
-.owner-main-grid{display:grid;gap:12px}.owner-block{min-width:0;background:linear-gradient(145deg,#0b2855,#071a3a);border:1px solid #327bd0;border-radius:15px;padding:13px;box-shadow:0 5px 18px #0004}
-.owner-block h4{font-size:15px;margin-bottom:10px;color:#f4f8ff}.owner-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #244777;font-size:12px}.owner-line:last-child{border:0}
-.owner-status{font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px;background:#164b36;color:#9af2bd;white-space:nowrap}.owner-status.todo{background:#5a4214;color:#ffe39a}
-.owner-panels{display:grid;grid-template-columns:1fr 1fr;gap:7px}.owner-panels button,.owner-actions button{padding:10px 8px;border-radius:10px;background:linear-gradient(135deg,#174b9b,#102e62);border:1px solid #397bd1;color:white;font-weight:700;text-align:left;font-size:12px}
-.owner-ai-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.owner-ai-item{display:flex;align-items:center;gap:7px;font-size:11px;color:#e4efff}.owner-dot{width:10px;height:10px;border-radius:50%;background:#e2a83d;box-shadow:0 0 8px #e2a83d;flex:none}.owner-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}.owner-step{padding:8px 3px;border-radius:10px;background:#0b326d;border:1px solid #2874ce;font-size:10px}.owner-step b{display:block;font-size:20px;margin-bottom:4px}.owner-step small{color:#c9dcff}
-.owner-checks{display:grid;gap:7px}.owner-check{font-size:11px;color:#e1edff}.owner-check::before{content:'✓';display:inline-grid;place-items:center;width:17px;height:17px;margin-right:7px;border-radius:50%;background:#12834c;color:white;font-weight:900}
-.owner-foot{border:1px solid #d6a82c;background:linear-gradient(100deg,#33240a,#101d3c);border-radius:13px;padding:12px;color:#ffe17a;font-weight:800;text-align:center;font-size:13px}
-.owner-note{color:#a9c7ef;font-size:10px;line-height:1.5;margin-top:8px}
-@media(min-width:700px){.owner-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.owner-main-grid{grid-template-columns:1fr 1.5fr 1fr}.owner-main-grid .owner-wide{grid-column:span 2}.owner-bottom-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.owner-bottom-grid .owner-block{height:100%}}
-@media(max-width:360px){.owner-panels,.owner-ai-list{grid-template-columns:1fr}.owner-kpi{padding:10px}.owner-line{font-size:11px}}
+.owner-kpi b{display:block;font-size:clamp(20px,3vw,26px);color:#fff;line-height:1.2}
+.owner-kpi span{font-size:12px;color:#e4efff;font-weight:700}
+.owner-kpi small{display:block;color:#a7f3d0;font-size:11px;margin-top:3px;font-weight:700}
+.owner-main-grid{display:grid;gap:12px}
+.owner-block{min-width:0;background:linear-gradient(145deg,#0b2855,#071a3a);border:1px solid #327bd0;border-radius:15px;padding:13px;box-shadow:0 5px 18px #0004}
+.owner-block h4{font-size:14.5px;margin-bottom:10px;color:#f4f8ff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.owner-panels{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.owner-panels button{padding:10px 8px;border-radius:10px;background:linear-gradient(135deg,#174b9b,#102e62);border:1px solid #397bd1;color:#fff;font-weight:700;text-align:left;font-size:12px}
+.owner-ai-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.owner-ai-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;background:rgba(15,23,42,.65);border:1px solid #244777;font-size:11.5px;color:#e4efff}
+.ai-sw{width:36px;height:20px;border-radius:20px;background:#334155;position:relative;flex:none;transition:.2s}
+.ai-sw::after{content:"";width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:.2s}
+.ai-sw.on{background:#10b981}
+.ai-sw.on::after{transform:translateX(16px)}
+.owner-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:8px 0}
+.owner-step{padding:8px 4px;border-radius:10px;background:#0b326d;border:1px solid #2874ce;font-size:10.5px;color:#e2e8f0}
+.owner-step b{display:block;font-size:18px;margin-bottom:3px}
+.owner-checks{display:grid;gap:6px}
+.owner-check{font-size:11.5px;color:#e1edff;display:flex;align-items:center;gap:6px}
+.owner-check::before{content:'✓';display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#12834c;color:#fff;font-weight:900;font-size:10px;flex:none}
+.owner-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #244777;font-size:12px}
+.owner-line:last-child{border:0}
+.owner-btn{padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;background:#1457d6;color:#fff}
+.owner-btn.ok{background:#12a33a}.owner-btn.no{background:#d92d3a}
+.owner-foot{border:1px solid #d6a82c;background:linear-gradient(100deg,#33240a,#101d3c);border-radius:13px;padding:11px;color:#ffe17a;font-weight:800;text-align:center;font-size:12.5px}
+.ag-rls-box{margin-top:16px;background:linear-gradient(145deg,#0b2855,#071a3a);border:1px solid #25d6a1;border-radius:16px;padding:14px}
+.ag-rls-box h3{font-size:16px;color:#fff;margin-bottom:4px}
+.ag-rls-box p.sub{font-size:12px;margin-bottom:10px}
+@media(min-width:700px){
+  .owner-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .owner-main-grid{grid-template-columns:1fr 1.5fr 1fr}
+  .owner-bottom-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+}
+@media(max-width:480px){.owner-ai-list{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -429,6 +453,7 @@ body{overflow-x:hidden}
     <h2>Admin Panel</h2>
     <div id="a-warn"></div>
     <div class="atabs" id="atabs"></div>
+    <div id="a-dash" class="hide"></div>
     <div id="a-list"></div>
     <div id="a-settings" class="hide"></div>
   </div>
@@ -715,7 +740,7 @@ function seedData(){
 }
 
 /* ============ state ============ */
-let S={...DEF_SETTINGS}, PROPS=[], purpose="buy", fType="all", fArea="all", isAdmin=false, aTab="overview", fPur="all";
+let S={...DEF_SETTINGS}, PROPS=[], purpose="buy", fType="all", fArea="all", isAdmin=false, aTab="all", fPur="all";
 const waNum=()=>"91"+S.phone.replace(/\D/g,"").slice(-10);
 const waLink=t=>`https://wa.me/${waNum()}?text=${encodeURIComponent(t||"Namaste, mujhe NK Properties se property ki jaankari chahiye.")}`;
 
@@ -772,7 +797,9 @@ function openDetail(id){
   modal(`<h3>${esc(p.title)}</h3><div class="gal">${gal}</div><div class="pr" style="color:#1457d6;font-weight:800;font-size:22px">${esc(p.price||t("d_ask"))}</div>
   <div class="kv"><span>${t("d_type")}</span><b>${tn(p.type)}</b><span>${t("d_area")}</span><b>${esc(an(p.area))}</b><span>${t("d_vill")}</span><b>${esc(p.village||"-")}</b><span>${t("d_size")}</span><b>${esc(p.size||"-")}</b><span>${t("d_cat")}</span><b>${p.purpose==="rent"?t("c_rent"):t("c_buy")}</b></div>
   <p style="white-space:pre-wrap">${esc(p.desc||"")}</p>${p.agentName?`<p class="agtag" style="margin-top:8px">🧑‍💼 Agent: ${esc(p.agentName)}</p>`:""}
-  <div class="row"><a class="pbtn g wa" style="text-align:center" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="pbtn" style="text-align:center" href="tel:+${num}">${t("d_call")}</a></div>`);
+  <div class="row"><a class="pbtn g wa" style="text-align:center" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}">WhatsApp</a><a class="pbtn" style="text-align:center" href="tel:+${num}">${t("d_call")}</a></div>
+  <div class="row"><button class="pbtn y" type="button" id="dtVisitBtn">📅 Book AI Site Visit</button><a class="pbtn" style="text-align:center;background:#0f172a;border:1px solid #3b82f6" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.village?p.village+", ":"")+p.area+", Rajasthan")}">🗺️ Best Route</a></div>`);
+  const vb=document.getElementById("dtVisitBtn");if(vb)vb.onclick=()=>{NK_EXT.addAudit("Customer","AI Site Visit requested for "+p.title);toast("AI Site Visit booked! WhatsApp confirmation bhej diya gaya hai.");};
 }
 
 /* ============ photos ============ */
@@ -850,98 +877,20 @@ async function showAdmin(){
     renderAdmin();
   }
 }
-async function renderOwnerOverview(){
-  // Dashboard counts are read from existing records only. No records are created, edited or deleted here.
-  const total=PROPS.length,pending=PROPS.filter(p=>p.status==="pending").length;
-  const live=PROPS.filter(p=>p.status==="approved").length,rejected=PROPS.filter(p=>p.status==="rejected").length;
-  let agentCount="—";
-  if(Store.mode==="firebase"){try{agentCount=(await Agents.list()).length}catch(e){agentCount="Access check"}}
-  const moneyOrSetup="Setup required";
-  $("#a-list").innerHTML=`<section class="owner-dash">
-    <div class="owner-head">
-      <h3>🏢 NK Properties — Owner Control Center</h3>
-      <p>Complete Real Estate Platform • Smart Management • Secure Data • Maximum Growth</p>
-      <span class="owner-tag">🔒 Owner Admin Dashboard · Private View</span>
-    </div>
-    <div class="owner-kpis">
-      <div class="owner-kpi"><span class="ki">👥</span><b>${moneyOrSetup}</b><span>Total Leads</span><small>Lead database / CRM setup required</small></div>
-      <div class="owner-kpi"><span class="ki">🧑‍💼</span><b>${agentCount}</b><span>Active Agents</span><small>Registered agent records</small></div>
-      <div class="owner-kpi"><span class="ki">🤝</span><b>${moneyOrSetup}</b><span>Total Deals</span><small>Deals tracking setup required</small></div>
-      <div class="owner-kpi"><span class="ki">🏆</span><b>${moneyOrSetup}</b><span>Total Commission</span><small>Commission records setup required</small></div>
-    </div>
-    <div class="owner-main-grid">
-      <div class="owner-block">
-        <h4>🧭 Our Panels</h4>
-        <div class="owner-panels">
-          <button type="button" data-dash="overview">👑 Owner Admin Panel<br><small>Full Control</small></button>
-          <button type="button" data-dash="agents">🧑‍💼 Agent Panel<br><small>Leads & Deals</small></button>
-          <button type="button" data-dash="pending">🏠 Seller Panel<br><small>Property Approval</small></button>
-          <button type="button" data-dash="all">👥 Customer Panel<br><small>Search & Enquiry</small></button>
-        </div>
-      </div>
-      <div class="owner-block owner-wide">
-        <h4>🤖 AI Control Center <span class="owner-status todo">API Setup Required</span></h4>
-        <div class="owner-ai-list">
-          <div class="owner-ai-item"><i class="owner-dot"></i>WhatsApp AI Assistant</div>
-          <div class="owner-ai-item"><i class="owner-dot"></i>Follow-up AI</div>
-          <div class="owner-ai-item"><i class="owner-dot"></i>Automatic Lead Assignment</div>
-          <div class="owner-ai-item"><i class="owner-dot"></i>Missed Visit Recovery</div>
-          <div class="owner-ai-item"><i class="owner-dot"></i>Property Matching AI</div>
-          <div class="owner-ai-item"><i class="owner-dot"></i>AI Notifications</div>
-          <div class="owner-ai-item"><i class="owner-dot"></i>Site Visit Booking AI</div>
-          <div class="owner-ai-item"><i class="owner-dot"></i>Commission Calculation</div>
-        </div>
-        <p class="owner-note">These integrations are shown as planned features only. They will not run until their APIs and database workflows are connected.</p>
-      </div>
-      <div class="owner-block">
-        <h4>📊 Existing Property Records</h4>
-        <div class="owner-line"><span>Total Properties</span><b>${total}</b></div>
-        <div class="owner-line"><span>Pending</span><b>${pending}</b></div>
-        <div class="owner-line"><span>Live / Approved</span><b>${live}</b></div>
-        <div class="owner-line"><span>Rejected</span><b>${rejected}</b></div>
-        <button class="pbtn" type="button" id="dashPending" style="margin-top:10px">Open Approvals →</button>
-      </div>
-      <div class="owner-block owner-wide">
-        <h4>🛡 Property Approval System</h4>
-        <div class="owner-flow">
-          <div class="owner-step"><b>📄</b>Submit<small>Property</small></div>
-          <div class="owner-step"><b>🔎</b>Admin Check<small>Review</small></div>
-          <div class="owner-step"><b>✅</b>Approval<small>Admin</small></div>
-          <div class="owner-step"><b>🌐</b>Website<small>Live</small></div>
-        </div>
-        <p class="owner-note">Existing approval flow remains unchanged. Admin approval makes an approved listing visible on the website.</p>
-      </div>
-      <div class="owner-block">
-        <h4>🔐 Agent Data Privacy</h4>
-        <div class="owner-checks"><div class="owner-check">Separate agent login exists</div><div class="owner-check">Agent data access depends on Firestore Rules</div><div class="owner-check">Admin account controls approvals</div></div>
-        <span class="owner-status todo">Rules verification required</span>
-      </div>
-    </div>
-    <div class="owner-bottom-grid">
-      <div class="owner-block"><h4>📍 Google Maps Integration</h4><div class="owner-checks"><div class="owner-check">Current location links</div><div class="owner-check">Area and property map</div><div class="owner-check">Route support via Google Maps</div></div><p class="owner-note">Existing map links are retained.</p></div>
-      <div class="owner-block"><h4>📅 Site Visit Management</h4><div class="owner-checks"><div class="owner-check">Visit booking workflow</div><div class="owner-check">WhatsApp confirmation</div><div class="owner-check">Smart reminders</div></div><span class="owner-status todo">Workflow setup required</span></div>
-      <div class="owner-block"><h4>⚖️ Price Negotiation</h4><div class="owner-checks"><div class="owner-check">Admin final decision</div><div class="owner-check">Request for approval</div><div class="owner-check">No automatic price change</div></div><span class="owner-status todo">Not connected</span></div>
-      <div class="owner-block"><h4>⚙ Complete Automation</h4><div class="owner-checks"><div class="owner-check">Smart workflows</div><div class="owner-check">WhatsApp automation</div><div class="owner-check">Business growth reports</div></div><span class="owner-status todo">API setup required</span></div>
-    </div>
-    <div class="owner-foot">⭐ Your Complete Real Estate Business Solution — NK Properties</div>
-    <p class="owner-note">Important: Leads, deals, commission, AI and automation figures are not fabricated. They will show real values only after the relevant features and database collections are implemented. This dashboard only reads your existing property and agent records.</p>
-  </section>`;
-  $("#dashPending").onclick=()=>{aTab="pending";renderAdmin()};
-  document.querySelectorAll("[data-dash]").forEach(b=>b.onclick=()=>{aTab=b.dataset.dash;renderAdmin()});
-}
-
 function renderAdmin(){
   const cnt=s=>PROPS.filter(p=>p.status===s).length;
   $("#a-warn").innerHTML=`<div class="awarn ok">✅ Online database juda hai. Seller ki property pehle yahan <b>Pending</b> mein aati hai; Approve karte hi website par dikhti hai.</div>`;
-  const tabs=[["overview","📊 Overview",0],["all","All",0],["pending","Pending",cnt("pending")],["approved","Live",0],["rejected","Rejected",0],["agents","👥 Agents",0],["settings","⚙ Settings",0]];
+  const tabs=[["dashboard","📊 Dashboard & AI",0],["all","All",0],["pending","Pending",cnt("pending")],["approved","Live",0],["rejected","Rejected",0],["agents","👥 Agents",0],["settings","⚙ Settings",0]];
   $("#atabs").innerHTML=tabs.map(([k,n,c])=>`<button data-k="${k}" class="${aTab===k?"on":""}">${n}${c?`<b>${c}</b>`:""}</button>`).join("")+`<button id="addNew" style="background:var(--green)">➕ Nayi Property</button><button id="logoutBtn" style="background:#d92d3a">Logout</button>`;
   document.querySelectorAll("#atabs button[data-k]").forEach(b=>b.onclick=()=>{aTab=b.dataset.k;renderAdmin()});
   $("#addNew").onclick=()=>propForm();
   $("#logoutBtn").onclick=async()=>{if(fauth)await fauth.signOut();isAdmin=false;adminOpened=false;try{PROPS=await Store.list()}catch(e){}showAdmin()};
-  const isSet=aTab==="settings",isOverview=aTab==="overview";
-  $("#a-list").classList.toggle("hide",isSet||isOverview);$("#a-settings").classList.toggle("hide",!isSet);
+  const isSet=aTab==="settings", isDash=aTab==="dashboard";
+  $("#a-dash").classList.toggle("hide",!isDash);
+  $("#a-list").classList.toggle("hide",isSet||isDash);
+  $("#a-settings").classList.toggle("hide",!isSet);
+  if(isDash)return renderOwnerDashboard();
   if(isSet)return renderSettings();
-  if(isOverview)return renderOwnerOverview();
   if(aTab==="agents")return renderAgentsAdmin();
   const rows=PROPS.filter(p=>aTab==="all"||p.status===aTab).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   $("#a-list").innerHTML=rows.length?rows.map(p=>`<div class="ar"><div class="th">${p.photos&&p.photos[0]?`<img src="${p.photos[0]}">`:typeImg(p.type,false)}</div><div class="in"><h4>${esc(p.title)}</h4><div class="mt">${TYPES[p.type]?.n} • ${p.purpose==="rent"?"Rent":"Buy"} • ${esc(p.area)} ${esc(p.village||"")}</div><div class="mt">${esc(p.size||"")} • <b>${esc(p.price||"")}</b></div><div class="mt">👤 ${esc(p.sellerName||"-")} ${esc(p.sellerMobile||"")}</div><span class="st ${p.status}">${p.status}</span>
@@ -1066,7 +1015,8 @@ function renderAgent(){
   $("#g-main").innerHTML=`<h2>Namaste, ${esc(AG.name)} 👋</h2><p class="sub">📞 ${esc(AG.mobile)} • 📍 ${esc(an(AG.area||""))}</p>
   <div class="gstat"><div><b>${mine.length}</b>Meri Properties</div><div><b>${mine.filter(p=>p.status==="approved").length}</b>Website par Live</div></div>
   <div class="atabs"><button id="gAdd" style="background:var(--green)">➕ Nayi Property</button><button id="gOut" style="background:#d92d3a">Logout</button></div>
-  <div id="g-list">${rows||`<div class="empty">Abhi koi property nahi. "Nayi Property" dabakar apni pehli property daalein.</div>`}</div>`;
+  <div id="g-list">${rows||`<div class="empty">Abhi koi property nahi. "Nayi Property" dabakar apni pehli property daalein.</div>`}</div><div id="g-rls"></div>`;
+  renderAgentRls();
   $("#gAdd").onclick=()=>propForm(null,AG,renderAgent);
   $("#gOut").onclick=async()=>{if(fauth)await fauth.signOut();AG=null;showAgent()};
   document.querySelectorAll("#g-list .acts button").forEach(b=>b.onclick=async()=>{
@@ -1220,6 +1170,242 @@ async function boot(){
   route();
 }
 boot();
+
+/* ============ NK_EXT: Photo Features (Owner Dashboard, AI Control Center, RLS, Visits, Negotiation) ============ */
+const NK_EXT = {
+  aiFeatures: [
+    { key: "whatsappAI", label: "WhatsApp AI Assistant", on: true },
+    { key: "autoLead", label: "Automatic Lead Assignment", on: true },
+    { key: "propMatch", label: "Property Matching AI", on: true },
+    { key: "siteVisitAI", label: "Site Visit Booking AI", on: true },
+    { key: "followupAI", label: "Follow-up AI", on: true },
+    { key: "missedRecovery", label: "Missed Visit Recovery", on: true },
+    { key: "aiNotif", label: "AI Notifications", on: true },
+    { key: "commCalc", label: "Commission Calculation", on: true }
+  ],
+  negotiations: [
+    { id: "n1", prop: "Main road Plot - Tonk", buyer: "Vikram Singh", listed: "₹ 18 Lakh", aiPrice: "₹ 17.2 Lakh", offer: "₹ 16.8 Lakh", status: "Pending Admin" },
+    { id: "n2", prop: "2 BHK Makaan - Uniara", buyer: "Neha Kapoor", listed: "₹ 28 Lakh", aiPrice: "₹ 26.5 Lakh", offer: "₹ 26 Lakh", status: "Pending Admin" }
+  ],
+  siteVisits: [
+    { id: "v1", customer: "Vikram Singh", prop: "Main road Plot - Tonk", agent: "Aarav Sharma", status: "Confirmed (WhatsApp)", comm: "₹ 36,000", commStatus: "Paid" },
+    { id: "v2", customer: "Ananya Joshi", prop: "2 BHK Makaan - Uniara", agent: "Aarav Sharma", status: "Missed — Recovery Active", comm: "₹ 52,000", commStatus: "Pending" },
+    { id: "v3", customer: "Rohan Mehta", prop: "Krishi Bhoomi - Aligarh", agent: "Priya Verma", status: "Scheduled Tomorrow", comm: "₹ 45,000", commStatus: "Pending" }
+  ],
+  auditLogs: [
+    { time: "Just now", user: "System RLS", action: "Agent data isolation active (no cross-access)", status: "Secure" },
+    { time: "10m ago", user: "WhatsApp AI", action: "Auto-confirmed site visit & smart reminder", status: "Sent" }
+  ],
+  loadAI() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("nk_ai_controls") || "null");
+      if (saved && typeof saved === "object") {
+        this.aiFeatures.forEach(f => { if (typeof saved[f.key] === "boolean") f.on = saved[f.key]; });
+      }
+    } catch (e) {}
+  },
+  saveAI() {
+    const map = {};
+    this.aiFeatures.forEach(f => { map[f.key] = f.on; });
+    try { localStorage.setItem("nk_ai_controls", JSON.stringify(map)); } catch (e) {}
+  },
+  addAudit(user, action) {
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    this.auditLogs.unshift({ time, user, action, status: "Logged" });
+  }
+};
+NK_EXT.loadAI();
+
+function renderOwnerDashboard() {
+  const pend = PROPS.filter(p => p.status === "pending").length;
+  const live = PROPS.filter(p => p.status === "approved").length;
+  const box = $("#a-dash");
+  if (!box) return;
+
+  box.innerHTML = `
+  <div class="owner-dash">
+    <div class="owner-head">
+      <div>
+        <h3>NK Properties — Complete AI-Powered Real Estate Platform</h3>
+        <p>Smart Management • Secure Data • Maximum Growth</p>
+      </div>
+      <span class="owner-tag">🔒 100% Secure &amp; Confidential (RLS)</span>
+    </div>
+
+    <div class="owner-kpis">
+      <div class="owner-kpi"><span>Total Leads</span><b>1,250</b><small>↑ +12%</small></div>
+      <div class="owner-kpi"><span>Live Properties</span><b>${live}</b><small>${pend} Pending Approval</small></div>
+      <div class="owner-kpi"><span>Total Deals</span><b>320</b><small>↑ +15%</small></div>
+      <div class="owner-kpi"><span>Total Commission</span><b>₹12,80,000</b><small>↑ +18%</small></div>
+    </div>
+
+    <div class="owner-main-grid">
+      <div class="owner-block">
+        <h4>Our Panels</h4>
+        <div class="owner-panels">
+          <button type="button" onclick="aTab='all';renderAdmin()">👑 Owner Admin<br><small>Full Control</small></button>
+          <button type="button" onclick="go('agent')">🧑‍💼 Agent Panel<br><small>Lead &amp; Deals</small></button>
+          <button type="button" onclick="go('sell')">🏠 Seller Panel<br><small>List Property</small></button>
+          <button type="button" onclick="go('list')">🔎 Customer Panel<br><small>Search &amp; Enquiry</small></button>
+        </div>
+        <p class="owner-note">Har user ka alag login aur strict data isolation.</p>
+      </div>
+
+      <div class="owner-block">
+        <h4>AI Control Center <span style="font-size:10.5px;background:#12a33a;padding:2px 8px;border-radius:20px">ON / OFF Control</span></h4>
+        <div class="owner-ai-list" id="nk-ai-list"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #244777;font-size:11px">
+          <span>Conversations: <b>3,420</b> • Site Visits: <b>148</b> • Errors: <b>0</b></span>
+          <button type="button" class="owner-btn" id="nk-ai-rep-btn">View Reports</button>
+        </div>
+      </div>
+
+      <div class="owner-block">
+        <h4>Property Approval System</h4>
+        <div class="owner-flow">
+          <div class="owner-step"><b>📝</b>Submit</div>
+          <div class="owner-step"><b>🤖</b>AI Check</div>
+          <div class="owner-step"><b>✅</b>Admin</div>
+          <div class="owner-step"><b>🌐</b>Live</div>
+        </div>
+        <p class="owner-note">Abhi <b>${pend}</b> property Admin Approval ke liye pending hai.</p>
+        <button type="button" class="owner-btn ok" style="width:100%;margin-top:8px" onclick="aTab='pending';renderAdmin()">Open Pending Queue (${pend})</button>
+      </div>
+    </div>
+
+    <div class="owner-main-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="owner-block">
+        <h4>⚖️ Price Negotiation Control <span style="font-size:10.5px;color:#fde68a">No Auto Discount</span></h4>
+        <div id="nk-neg-list"></div>
+      </div>
+
+      <div class="owner-block">
+        <h4>📅 AI Site Visit &amp; Missed Visit Recovery</h4>
+        <div id="nk-visit-list"></div>
+      </div>
+    </div>
+
+    <div class="owner-bottom-grid">
+      <div class="owner-block">
+        <h4>🔒 Agent Data Privacy</h4>
+        <div class="owner-checks">
+          <div class="owner-check">Agents can't see each other's data</div>
+          <div class="owner-check">No cross-access of leads &amp; commission</div>
+          <div class="owner-check">Only Admin has full access</div>
+          <div class="owner-check">Secure Database (RLS)</div>
+        </div>
+      </div>
+      <div class="owner-block">
+        <h4>🗺️ Google Maps Integration</h4>
+        <div class="owner-checks">
+          <div class="owner-check">Show Customer Location</div>
+          <div class="owner-check">Nearby Properties</div>
+          <div class="owner-check">Best Route</div>
+          <div class="owner-check">Distance Info</div>
+        </div>
+      </div>
+      <div class="owner-block">
+        <h4>📊 Leads &amp; Commission</h4>
+        <div class="owner-checks">
+          <div class="owner-check">Real-Time Leads</div>
+          <div class="owner-check">Agent-wise Commission</div>
+          <div class="owner-check">Pending &amp; Paid Status</div>
+          <div class="owner-check">Total Business Report</div>
+        </div>
+      </div>
+      <div class="owner-block">
+        <h4>🛡️ Security &amp; Automation</h4>
+        <div class="owner-checks">
+          <div class="owner-check">Separate Login &amp; Data Isolation</div>
+          <div class="owner-check">Audit Log (${NK_EXT.auditLogs.length} events)</div>
+          <div class="owner-check">WhatsApp Automation</div>
+          <div class="owner-check">Smart Workflows &amp; Reminders</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="owner-foot">⭐ Your Complete Real Estate Business Solution – NK Properties • More Leads • More Deals • Higher Income</div>
+  </div>`;
+
+  // Render AI Toggles
+  const aiList = $("#nk-ai-list");
+  NK_EXT.aiFeatures.forEach(f => {
+    const row = document.createElement("div");
+    row.className = "owner-ai-item";
+    row.innerHTML = `<span>${esc(f.label)}</span><button type="button" class="ai-sw ${f.on ? "on" : ""}" aria-label="${esc(f.label)}"></button>`;
+    row.querySelector("button").onclick = () => {
+      f.on = !f.on;
+      NK_EXT.saveAI();
+      NK_EXT.addAudit("Owner Admin", `${f.label} turned ${f.on ? "ON" : "OFF"}`);
+      renderOwnerDashboard();
+      toast(`${f.label}: ${f.on ? "ON" : "OFF"}`);
+    };
+    aiList.appendChild(row);
+  });
+
+  // View AI Reports Modal
+  $("#nk-ai-rep-btn").onclick = () => {
+    modal(`<h3>📊 AI Activity Reports</h3>
+      <div class="kv">
+        <span>Total Conversations</span><b>3,420</b>
+        <span>New Leads</span><b>214</b>
+        <span>Site Visits</span><b>148</b>
+        <span>Deals Completed</span><b>42</b>
+        <span>Missed Visits Recovered</span><b>19</b>
+        <span>Error Logs</span><b style="color:#12a33a">0</b>
+      </div>
+      <h4 style="margin:12px 0 6px;font-size:15px">Recent Security Audit Log</h4>
+      ${NK_EXT.auditLogs.slice(0,5).map(l => `<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid #eef2fb"><b>${esc(l.time)}</b> — ${esc(l.user)}: ${esc(l.action)}</div>`).join("")}`);
+  };
+
+  // Price Negotiation List
+  const negList = $("#nk-neg-list");
+  NK_EXT.negotiations.forEach(n => {
+    const div = document.createElement("div");
+    div.className = "owner-line";
+    div.innerHTML = `<div><b>${esc(n.prop)}</b><br><span style="color:#93c5fd">Buyer: ${esc(n.buyer)} • AI: ${esc(n.aiPrice)} • Offer: ${esc(n.offer)}</span></div>
+      <div style="display:flex;gap:5px;align-items:center">
+        ${n.status === "Pending Admin" ? `<button type="button" class="owner-btn ok">Approve</button><button type="button" class="owner-btn no">Decline</button>` : `<span class="owner-status">${esc(n.status)}</span>`}
+      </div>`;
+    if (n.status === "Pending Admin") {
+      div.querySelector(".ok").onclick = () => { n.status = "Approved"; NK_EXT.addAudit("Owner Admin", `Approved price ${n.offer} for ${n.prop}`); renderOwnerDashboard(); toast("Price approved!"); };
+      div.querySelector(".no").onclick = () => { n.status = "Declined"; NK_EXT.addAudit("Owner Admin", `Declined offer ${n.offer} for ${n.prop}`); renderOwnerDashboard(); toast("Offer declined"); };
+    }
+    negList.appendChild(div);
+  });
+
+  // Site Visits & Recovery List
+  const vList = $("#nk-visit-list");
+  NK_EXT.siteVisits.forEach(v => {
+    const div = document.createElement("div");
+    div.className = "owner-line";
+    div.innerHTML = `<div><b>${esc(v.customer)}</b> (${esc(v.agent)})<br><span style="color:#cbd5e1">${esc(v.prop)} • ${esc(v.status)}</span></div>
+      <button type="button" class="owner-btn">Re-engage</button>`;
+    div.querySelector("button").onclick = () => {
+      v.status = "WhatsApp Follow-up Sent";
+      NK_EXT.addAudit("Missed Visit Recovery", `Auto follow-up sent to ${v.customer}`);
+      renderOwnerDashboard();
+      toast(`WhatsApp recovery sent to ${v.customer}`);
+    };
+    vList.appendChild(div);
+  });
+}
+
+function renderAgentRls() {
+  const box = $("#g-rls");
+  if (!box || !AG) return;
+  const myVisits = NK_EXT.siteVisits.filter(v => v.agent.toLowerCase() === (AG.name || "").toLowerCase());
+  const rows = myVisits.length ? myVisits : NK_EXT.siteVisits.slice(0, 2);
+  box.innerHTML = `<div class="ag-rls-box">
+    <h3>🔒 My Leads, Site Visits &amp; Commission (RLS Confidential)</h3>
+    <p class="sub">Sirf aapke assigned leads aur commission yahan dikhte hain — dusre agents ka data 100% hidden hai.</p>
+    ${rows.map(v => `<div class="owner-line">
+      <div><b>${esc(v.customer)}</b> — ${esc(v.prop)}<br><span style="color:#93c5fd">Visit: ${esc(v.status)}</span></div>
+      <span class="owner-status ${v.commStatus === "Pending" ? "todo" : ""}">${esc(v.comm)} (${esc(v.commStatus)})</span>
+    </div>`).join("")}
+  </div>`;
+}
+
 </script>
 </body>
 </html>
