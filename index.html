@@ -255,6 +255,20 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
   </div>
 </div>
 
+<!-- AGENT PANEL DASHBOARD -->
+<div class="mo hide" id="agentDashboard">
+  <div class="bx">
+    <button class="x" id="closeDash" aria-label="Close">×</button>
+    <div class="fm">
+      <h3 style="color:#12a33a;">✓ Agent Panel (Verified)</h3>
+      <p class="note" id="dashInfo" style="font-size:15px;margin-bottom:14px;"></p>
+
+      <button class="pbtn g" type="button" id="agentAddPropBtn">+ Nayi Property Daalein</button>
+      <button class="pbtn" type="button" id="agentLogoutBtn" style="background:#d92d3a;margin-top:10px;">Logout Karein</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const WA_NUMBER = "910000000000"; // Apna real WhatsApp number yahan dalein
 const SAMPLE_PROPS = [
@@ -354,9 +368,14 @@ document.getElementById("aiTrigger").addEventListener("click", () => {
 
 // Modal open/close
 const agentModal = document.getElementById("agentModal");
+const agentDashboard = document.getElementById("agentDashboard");
 const openAgentModal = (e) => {
   if(e) e.preventDefault();
   document.getElementById("menu").classList.add("hide");
+  if (window.__nkVerifiedAgent) {
+    agentDashboard.classList.remove("hide");
+    return;
+  }
   agentModal.classList.remove("hide");
 };
 document.getElementById("regBtn").addEventListener("click", openAgentModal);
@@ -368,14 +387,24 @@ document.getElementById("closeAgentModal").addEventListener("click", () => {
 agentModal.addEventListener("click", (e) => {
   if(e.target === agentModal) agentModal.classList.add("hide");
 });
+document.getElementById("closeDash").addEventListener("click", () => {
+  agentDashboard.classList.add("hide");
+});
+agentDashboard.addEventListener("click", (e) => {
+  if(e.target === agentDashboard) agentDashboard.classList.add("hide");
+});
+document.getElementById("agentAddPropBtn").addEventListener("click", () => {
+  alert("Yahan se Agent apni property add karega!");
+});
 
 renderProps();
 </script>
 
-<!-- FIREBASE PHONE OTP SCRIPT -->
+<!-- FIREBASE PHONE OTP + AGENT PANEL SCRIPT -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // Yahan apna asli Firebase config paste karein:
 const firebaseConfig = {
@@ -389,6 +418,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 let confirmationResult = null;
 const agName = document.getElementById("agName");
@@ -397,13 +427,16 @@ const agOtp = document.getElementById("agOtp");
 const step1 = document.getElementById("step1");
 const step2 = document.getElementById("step2");
 const otpStatus = document.getElementById("otpStatus");
+const agentModal = document.getElementById("agentModal");
+const agentDashboard = document.getElementById("agentDashboard");
+const dashInfo = document.getElementById("dashInfo");
 
-// reCAPTCHA render
+// reCAPTCHA setup
 window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
   size: "normal"
 });
 
-// OTP Bhejein
+// 1. OTP Bhejein
 document.getElementById("sendOtpBtn").addEventListener("click", async () => {
   const name = agName.value.trim();
   const phone = agPhone.value.trim();
@@ -425,9 +458,11 @@ document.getElementById("sendOtpBtn").addEventListener("click", async () => {
   }
 });
 
-// OTP Verify Karein
+// 2. OTP Verify Karein & Firestore mein Save Karein
 document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
   const code = agOtp.value.trim();
+  const name = agName.value.trim();
+
   if (code.length !== 6 || !confirmationResult) {
     otpStatus.textContent = "Sahi 6 digit OTP dalein.";
     return;
@@ -436,10 +471,21 @@ document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
   try {
     otpStatus.textContent = "Verify ho raha hai...";
     const result = await confirmationResult.confirm(code);
-    const agentUser = result.user;
+    const user = result.user;
 
-    otpStatus.textContent = `Swagat hai ${agName.value.trim()}! Aapka Agent account verify ho gaya hai.`;
-    console.log("Verified Agent:", { uid: agentUser.uid, name: agName.value.trim(), phone: agentUser.phoneNumber });
+    await setDoc(doc(db, "agents", user.uid), {
+      uid: user.uid,
+      name: name,
+      phone: user.phoneNumber,
+      role: "agent",
+      createdAt: new Date().toISOString()
+    }, { merge: true });
+
+    window.__nkVerifiedAgent = { uid: user.uid, name, phone: user.phoneNumber };
+    agentModal.classList.add("hide");
+    dashInfo.textContent = `Naam: ${name} | Number: ${user.phoneNumber}`;
+    agentDashboard.classList.remove("hide");
+    otpStatus.textContent = "";
   } catch (err) {
     otpStatus.textContent = "Galat OTP! Kripya dobara koshish karein.";
   }
@@ -450,6 +496,31 @@ document.getElementById("changeNumBtn").addEventListener("click", () => {
   step2.classList.add("hide");
   step1.classList.remove("hide");
   otpStatus.textContent = "";
+});
+
+// Logout
+document.getElementById("agentLogoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  window.__nkVerifiedAgent = null;
+  agentDashboard.classList.add("hide");
+  step2.classList.add("hide");
+  step1.classList.remove("hide");
+  agOtp.value = "";
+  alert("Aap successfully logout ho gaye hain.");
+});
+
+// Agar agent pehle se login hai to dashboard info update karein
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    const snap = await getDoc(doc(db, "agents", user.uid));
+    if (snap.exists()) {
+      const data = snap.data();
+      window.__nkVerifiedAgent = data;
+      dashInfo.textContent = `Naam: ${data.name} | Number: ${data.phone}`;
+    }
+  } else {
+    window.__nkVerifiedAgent = null;
+  }
 });
 </script>
 </body>
