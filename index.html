@@ -135,7 +135,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
       <a href="#listings">🔎 Sabhi Properties</a>
       <a href="#areas-sec">📍 Kshetra</a>
       <a href="#map-sec">🗺️ Map</a>
-      <a href="#" id="menuAgentOtp">🧑‍💼 Agent Banein (OTP)</a>
+      <a href="#" id="menuAgentOtp">🧑‍💼 Agent Panel (OTP)</a>
       <a id="menuWa" target="_blank" rel="noopener">💬 WhatsApp</a>
     </div>
   </header>
@@ -160,6 +160,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
           <option value="Tonk">Tonk</option>
           <option value="Uniara">Uniara</option>
           <option value="Aligarh">Aligarh</option>
+          <option value="Deoli">Deoli</option>
         </select>
       </div>
       <button class="btn-search" id="btnSearch">Search Properties</button>
@@ -255,7 +256,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
   </div>
 </div>
 
-<!-- AGENT PANEL DASHBOARD -->
+<!-- AGENT PANEL DASHBOARD + ADD PROPERTY FORM -->
 <div class="mo hide" id="agentDashboard">
   <div class="bx">
     <button class="x" id="closeDash" aria-label="Close">×</button>
@@ -263,8 +264,46 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
       <h3 style="color:#12a33a;">✓ Agent Panel (Verified)</h3>
       <p class="note" id="dashInfo" style="font-size:15px;margin-bottom:14px;"></p>
 
-      <button class="pbtn g" type="button" id="agentAddPropBtn">+ Nayi Property Daalein</button>
-      <button class="pbtn" type="button" id="agentLogoutBtn" style="background:#d92d3a;margin-top:10px;">Logout Karein</button>
+      <div id="dashHome">
+        <button class="pbtn g" type="button" id="agentAddPropBtn">+ Nayi Property Daalein</button>
+        <button class="pbtn" type="button" id="agentLogoutBtn" style="background:#d92d3a;margin-top:10px;">Logout Karein</button>
+      </div>
+
+      <div id="addPropForm" class="hide" style="margin-top:12px;">
+        <h4 style="color:#10275a;margin-bottom:6px;">Nayi Property ki Jaankari</h4>
+
+        <label for="pTitle">Property Title</label>
+        <input type="text" id="pTitle" placeholder="e.g. Main Road Plot 150 Gaj" required>
+
+        <label for="pPrice">Keemat (Price)</label>
+        <input type="text" id="pPrice" placeholder="e.g. ₹14.5 Lakh" required>
+
+        <label for="pArea">Kshetra (Area)</label>
+        <select id="pArea">
+          <option value="Tonk">Tonk</option>
+          <option value="Uniara">Uniara</option>
+          <option value="Aligarh">Aligarh</option>
+          <option value="Deoli">Deoli</option>
+        </select>
+
+        <label for="pCat">Category</label>
+        <select id="pCat">
+          <option value="Plot">Residential Plot</option>
+          <option value="Makaan">Makaan / House</option>
+          <option value="Dukaan">Commercial Shop</option>
+          <option value="Krishi">Krishi Bhoomi</option>
+        </select>
+
+        <label for="pMode">Prakar (Buy / Rent / Sell)</label>
+        <select id="pMode">
+          <option value="buy">Bechna hai (Buy/Sell)</option>
+          <option value="rent">Kiraye par dena hai (Rent)</option>
+        </select>
+
+        <button class="pbtn g" type="button" id="savePropBtn">Property Save Karein</button>
+        <button class="pbtn" type="button" id="cancelPropBtn" style="background:#6b7794;margin-top:8px;">Wapas Jayein</button>
+        <p id="propStatus" class="note"></p>
+      </div>
     </div>
   </div>
 </div>
@@ -393,18 +432,15 @@ document.getElementById("closeDash").addEventListener("click", () => {
 agentDashboard.addEventListener("click", (e) => {
   if(e.target === agentDashboard) agentDashboard.classList.add("hide");
 });
-document.getElementById("agentAddPropBtn").addEventListener("click", () => {
-  alert("Yahan se Agent apni property add karega!");
-});
 
 renderProps();
 </script>
 
-<!-- FIREBASE PHONE OTP + AGENT PANEL SCRIPT -->
+<!-- FIREBASE PHONE OTP + AGENT PANEL + ADD PROPERTY SCRIPT -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 // Yahan apna asli Firebase config paste karein:
 const firebaseConfig = {
@@ -427,9 +463,10 @@ const agOtp = document.getElementById("agOtp");
 const step1 = document.getElementById("step1");
 const step2 = document.getElementById("step2");
 const otpStatus = document.getElementById("otpStatus");
-const agentModal = document.getElementById("agentModal");
-const agentDashboard = document.getElementById("agentDashboard");
 const dashInfo = document.getElementById("dashInfo");
+const dashHome = document.getElementById("dashHome");
+const addPropForm = document.getElementById("addPropForm");
+const propStatus = document.getElementById("propStatus");
 
 // reCAPTCHA setup
 window.recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
@@ -484,6 +521,8 @@ document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
     window.__nkVerifiedAgent = { uid: user.uid, name, phone: user.phoneNumber };
     agentModal.classList.add("hide");
     dashInfo.textContent = `Naam: ${name} | Number: ${user.phoneNumber}`;
+    addPropForm.classList.add("hide");
+    dashHome.classList.remove("hide");
     agentDashboard.classList.remove("hide");
     otpStatus.textContent = "";
   } catch (err) {
@@ -493,35 +532,4 @@ document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
 
 // Number Badlein
 document.getElementById("changeNumBtn").addEventListener("click", () => {
-  step2.classList.add("hide");
-  step1.classList.remove("hide");
-  otpStatus.textContent = "";
-});
-
-// Logout
-document.getElementById("agentLogoutBtn").addEventListener("click", async () => {
-  await signOut(auth);
-  window.__nkVerifiedAgent = null;
-  agentDashboard.classList.add("hide");
-  step2.classList.add("hide");
-  step1.classList.remove("hide");
-  agOtp.value = "";
-  alert("Aap successfully logout ho gaye hain.");
-});
-
-// Agar agent pehle se login hai to dashboard info update karein
-onAuthStateChanged(auth, async (user) => {
-  if (user) {
-    const snap = await getDoc(doc(db, "agents", user.uid));
-    if (snap.exists()) {
-      const data = snap.data();
-      window.__nkVerifiedAgent = data;
-      dashInfo.textContent = `Naam: ${data.name} | Number: ${data.phone}`;
-    }
-  } else {
-    window.__nkVerifiedAgent = null;
-  }
-});
-</script>
-</body>
-</html>
+  step
